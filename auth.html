@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In / Sign Up — SK Mobiles</title>
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body class="no-fab-pad">
+  <header class="site-navbar">
+    <div class="container">
+      <a href="index.html" id="auth-brand" aria-label="SK Mobiles Home"></a>
+      <a id="auth-back-link" href="shop.html" class="btn btn-outline-white btn-sm">← Back</a>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <div id="auth-pending-note" class="auth-demo-box hidden" style="margin-top:0;margin-bottom:14px;border-color:var(--sk-black);font-weight:600;"></div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="tab-signin" class="auth-tab active" role="tab">Sign in</button>
+        <button type="button" id="tab-signup" class="auth-tab" role="tab">Sign up</button>
+      </div>
+
+      <div id="auth-error" class="auth-error" role="alert"></div>
+
+      <!-- Sign In Form -->
+      <form id="form-signin" autocomplete="off">
+        <div class="form-group">
+          <label for="signin-mobile">Mobile number</label>
+          <input type="tel" id="signin-mobile" placeholder="e.g. 9999999999" required>
+        </div>
+        <div class="form-group">
+          <label for="signin-password">Password</label>
+          <input type="password" id="signin-password" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn btn-yellow" style="width:100%;">Sign in</button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="form-signup" class="hidden" autocomplete="off">
+        <div class="form-group">
+          <label for="signup-name">Full name</label>
+          <input type="text" id="signup-name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-mobile">Mobile number</label>
+          <input type="tel" id="signup-mobile" placeholder="10-digit mobile number" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" placeholder="Create a password" required>
+        </div>
+        <button type="submit" class="btn btn-yellow" style="width:100%;">Create account</button>
+      </form>
+
+      <div class="auth-demo-box">
+        <div><strong>Quick demo account:</strong> Mobile <code>9999999999</code> / Password <code>demo123</code></div>
+        <button type="button" id="fill-demo-btn" class="btn btn-black btn-sm">Fill demo credentials</button>
+      </div>
+
+      <p class="auth-disclaimer">Demo only, no real verification. Session lasts 30 days in this browser.</p>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/offers.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search — SK Mobiles</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body class="search-page-bg no-fab-pad">
+  <div class="search-shell">
+    <div class="search-top-bar">
+      <button type="button" id="search-back" class="search-icon-btn" aria-label="Back to shop">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="search-input-wrap">
+        <input type="search" id="search-input" placeholder="Search phones or brands (e.g. Samsung, 5G)" aria-label="Search phones" enterkeyhint="search">
+        <button type="button" id="search-clear" class="search-clear-btn" aria-label="Clear search or close">&times;</button>
+      </div>
+    </div>
+
+    <!-- Default view before typing -->
+    <div id="search-default">
+      <section class="search-section" id="recent-section">
+        <div class="search-section-head">
+          <h2>Previous searches</h2>
+          <button type="button" id="clear-all-recent" class="link-btn">Clear all</button>
+        </div>
+        <ul id="recent-list" class="recent-list"></ul>
+      </section>
+
+      <section class="search-section">
+        <div class="search-section-head">
+          <h2>Popular brands</h2>
+        </div>
+        <div id="brand-chips" class="chip-row"></div>
+      </section>
+    </div>
+
+    <!-- Live suggestions view while typing (2+ letters) -->
+    <div id="search-suggestions-view" class="hidden">
+      <section class="search-section">
+        <div class="search-section-head">
+          <h2>Suggestions</h2>
+        </div>
+        <ul id="suggestion-list" class="suggestion-list"></ul>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/offers.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

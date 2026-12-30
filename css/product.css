@@ -1,0 +1,412 @@
+/* ============================================================
+   SK Mobiles Demo — Product Detail Page (product.html)
+   Amazon-style with image CENTRED, 2-col info cards on PC
+   ============================================================ */
+
+.product-page {
+  padding: 16px 0 40px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--blue);
+  min-height: 40px;
+  margin-bottom: 10px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Centred Top Block */
+.pd-top-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--white);
+  border: 1.5px solid var(--grey-border);
+  border-radius: var(--radius-md);
+  padding: 20px 16px 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 768px) {
+  .pd-top-block {
+    padding: 28px 32px 32px;
+  }
+}
+
+.pd-main-img-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1.5px solid var(--grey-border);
+  background: #F2F2F2;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pd-main-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+  transition: filter 0.2s ease, transform 0.25s ease;
+}
+
+.pd-thumbs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.pd-thumb {
+  width: 68px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--grey-border);
+  overflow: hidden;
+  padding: 0;
+  background: var(--grey-bg);
+}
+
+.pd-thumb.active {
+  border-color: var(--sk-black);
+  box-shadow: 0 0 0 2px var(--sk-yellow);
+}
+
+.pd-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pd-swatches {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.pd-swatch-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--grey-text);
+  margin-right: 4px;
+}
+
+.swatch-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #999;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.swatch-btn.active {
+  border: 3px solid var(--sk-black);
+  box-shadow: 0 0 0 2px var(--sk-yellow);
+}
+
+.pd-title-block {
+  max-width: 640px;
+  width: 100%;
+}
+
+.pd-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  color: var(--sk-black);
+}
+
+.pd-rating-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.pd-price-block {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.pd-final-price {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  font-weight: 900;
+  color: var(--sk-black);
+}
+
+.pd-mrp {
+  font-size: 1rem;
+  color: var(--grey-muted);
+  text-decoration: line-through;
+}
+
+.pd-save-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+
+/* Variants */
+.pd-variants {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.variant-chip {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--grey-border);
+  background: var(--white);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.variant-chip.active {
+  border-color: var(--sk-black);
+  background: var(--cream);
+  box-shadow: 0 0 0 2px var(--sk-yellow);
+}
+
+/* Action Buttons Row */
+.pd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 680px;
+}
+
+.pd-actions .btn {
+  flex: 1 1 auto;
+  min-width: 130px;
+}
+
+/* Info Cards: 2 per row on PC, 1 per row on mobile */
+.pd-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+@media (min-width: 1024px) {
+  .pd-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.info-card {
+  background: var(--white);
+  border: 1.5px solid var(--grey-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-card h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--sk-yellow);
+}
+
+/* EMI Calculator */
+.emi-locked {
+  background: var(--cream);
+  border: 1.5px dashed var(--sk-black);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  text-align: center;
+}
+
+.emi-locked p {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.emi-row {
+  margin-bottom: 14px;
+}
+
+.emi-row label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.emi-slider {
+  width: 100%;
+  accent-color: var(--sk-black);
+}
+
+.emi-months {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.emi-output {
+  background: var(--sk-black);
+  color: var(--white);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  text-align: center;
+  margin: 14px 0 10px;
+}
+
+.emi-amount {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--sk-yellow);
+}
+
+.emi-sub {
+  font-size: 0.82rem;
+  color: #dddddd;
+  margin-top: 2px;
+}
+
+.emi-disclaimer {
+  font-size: 0.78rem;
+  color: var(--blue);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.emi-banks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.emi-bank-pill {
+  padding: 4px 10px;
+  background: var(--grey-bg);
+  border: 1px solid var(--grey-border);
+  border-radius: 4px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* Specs Table */
+.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.specs-table th,
+.specs-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--grey-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+.specs-table th {
+  width: 38%;
+  color: var(--grey-text);
+  font-weight: 700;
+}
+
+.about-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.store-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+/* Similar Phones Row */
+.similar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  .similar-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Mobile Sticky Bottom Action Bar */
+.mobile-sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 860;
+  background: var(--sk-black);
+  border-top: 3px solid var(--sk-yellow);
+  padding: 8px 12px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.8fr;
+  gap: 8px;
+}
+
+.mobile-sticky-bar .btn {
+  min-height: 44px;
+  padding: 8px 6px;
+  font-size: 0.8rem;
+}
+
+@media (min-width: 1024px) {
+  .mobile-sticky-bar {
+    display: none;
+  }
+}

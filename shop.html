@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Smartphones — SK Mobiles</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body class="no-fab-pad">
+  <!-- Sticky Black Icon Navbar (Search, Bell, Home) -->
+  <header id="site-navbar"></header>
+
+  <!-- Live New Year Offer Image Banner (wishing user + offer countdown) -->
+  <section id="offer-banner" class="offer-banner" aria-label="Happy New Year Offer">
+    <div class="offer-banner-media">
+      <img id="offer-banner-img" src="https://images.unsplash.com/photo-1610587487092-28d35b6d1d8f?auto=format&fit=crop&w=1400&q=80" alt="Happy New Year 2027 Special Offer — Up to 10% Off">
+      <div class="offer-banner-scrim">
+        <div class="container offer-banner-overlay">
+          <div class="offer-wish">
+            <span class="offer-pill">✨ New Year Special</span>
+            <h1 class="offer-wish-title">Happy New Year 2027!</h1>
+            <p class="offer-wish-sub">Wishing you joy &amp; big upgrades — up to <strong>10% OFF</strong> on selected phones.</p>
+          </div>
+          <div class="offer-cta-group">
+            <div class="countdown" aria-live="off" aria-label="Offer countdown timer">
+              <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-lbl">Days</span></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-lbl">Hrs</span></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-lbl">Min</span></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-lbl">Sec</span></div>
+            </div>
+            <a href="#phone-grid-section" class="btn btn-yellow btn-sm">Shop now ↓</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auto-slide Section (7 new brand phones) -->
+  <section class="slider-section" aria-label="Featured phones slideshow">
+    <div class="slider-outer">
+      <div class="slider-viewport" id="slider-viewport">
+        <div class="slider-track" id="slider-track"></div>
+        <button type="button" class="slider-arrow slider-arrow--prev" id="slider-prev" aria-label="Previous slide">‹</button>
+        <button type="button" class="slider-arrow slider-arrow--next" id="slider-next" aria-label="Next slide">›</button>
+      </div>
+      <div class="slider-dots" id="slider-dots"></div>
+    </div>
+  </section>
+
+  <!-- Catalog Grid (3 PC, 2 mobile) -->
+  <main class="shop-main" id="phone-grid-section">
+    <div class="container">
+      <div class="shop-head">
+        <h2>Shop All Products</h2>
+        <span class="shop-count" id="shop-count"></span>
+      </div>
+      <div id="category-chips" class="chip-row" style="margin-bottom:18px;" aria-label="Filter by category"></div>
+      <div id="phone-grid" class="phone-grid"></div>
+      <p style="margin-top:20px;font-size:0.78rem;color:var(--grey-muted);text-align:center;">
+        Sample prices &amp; ratings for demo. Press <strong>D</strong> three times (or add <code>?demo=end</code>) to watch the offer countdown end live.
+      </p>
+    </div>
+  </main>
+
+  <!-- Sticky Compare Bar -->
+  <div id="compare-bar" class="compare-bar" role="region" aria-label="Compare selected phones">
+    <div class="compare-bar-inner">
+      <div class="compare-bar-info">Compare (<span id="compare-count">0</span>)</div>
+      <div class="compare-bar-actions">
+        <button type="button" class="btn btn-outline-white btn-sm" id="compare-clear-btn">Clear</button>
+        <button type="button" class="btn btn-yellow btn-sm" id="compare-open-btn">Compare now</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/offers.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

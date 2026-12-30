@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results — SK Mobiles</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body class="no-fab-pad" style="padding-bottom:72px;">
+  <div class="container" style="max-width:1200px;">
+    <div class="search-top-bar">
+      <button type="button" id="results-back" class="search-icon-btn" aria-label="Back to search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="search-input-wrap">
+        <input type="search" id="results-input" placeholder="Search phones..." aria-label="Search query">
+        <button type="button" id="results-clear" class="search-clear-btn" aria-label="Clear search">&times;</button>
+      </div>
+      <a href="shop.html" class="btn btn-black btn-sm">Shop</a>
+    </div>
+
+    <!-- Filter Chips Row -->
+    <div class="filter-bar" aria-label="Filter results">
+      <select id="filter-brand" class="filter-select" aria-label="Filter by brand">
+        <option value="">Brand: All</option>
+      </select>
+      <select id="filter-price" class="filter-select" aria-label="Filter by price range">
+        <option value="">Price: Any</option>
+        <option value="under25">Under ₹25,000</option>
+        <option value="25to40">₹25,000 – ₹40,000</option>
+        <option value="over40">Above ₹40,000</option>
+      </select>
+      <select id="filter-ram" class="filter-select" aria-label="Filter by RAM and storage">
+        <option value="">RAM/Storage: All</option>
+      </select>
+      <button type="button" id="filter-instock" class="chip" aria-pressed="false">In stock only</button>
+      <button type="button" id="filter-clear" class="link-btn">Clear all</button>
+    </div>
+
+    <div class="shop-head" style="margin-top:16px;">
+      <h1 style="margin:0;font-size:1.15rem;font-family:var(--font-display);" id="results-count">Results</h1>
+    </div>
+
+    <div id="results-grid" class="phone-grid"></div>
+
+    <div id="results-empty" class="empty-state hidden">
+      <h3>No phones found</h3>
+      <p>Try a different search term or browse a popular brand below.</p>
+      <div id="empty-brand-chips" class="chip-row" style="justify-content:center;"></div>
+    </div>
+  </div>
+
+  <!-- Sticky Compare Bar -->
+  <div id="compare-bar" class="compare-bar" role="region" aria-label="Compare selected phones">
+    <div class="compare-bar-inner">
+      <div class="compare-bar-info">Compare (<span id="compare-count">0</span>)</div>
+      <div class="compare-bar-actions">
+        <button type="button" class="btn btn-outline-white btn-sm" id="compare-clear-btn">Clear</button>
+        <button type="button" class="btn btn-yellow btn-sm" id="compare-open-btn">Compare now</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/offers.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/results.js"></script>
+</body>
+</html>

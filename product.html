@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phone Details — SK Mobiles</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/product.css">
+</head>
+<body style="padding-bottom:76px;">
+  <header id="site-navbar"></header>
+
+  <main class="product-page">
+    <div class="container">
+      <a href="shop.html" class="back-link">← Back to shop</a>
+
+      <!-- Amazon-style centred top block -->
+      <section class="pd-top-block">
+        <div class="pd-main-img-wrap">
+          <img id="pd-main-img" src="" alt="">
+        </div>
+        <div id="pd-thumbs" class="pd-thumbs"></div>
+        <div id="pd-swatches" class="pd-swatches"></div>
+
+        <div class="pd-title-block">
+          <h1 id="pd-title" class="pd-title"></h1>
+          <div id="pd-rating-wrap" class="pd-rating-wrap rating-row"></div>
+          <div class="pd-price-block">
+            <span id="pd-final-price" class="pd-final-price"></span>
+            <span id="pd-mrp" class="pd-mrp"></span>
+          </div>
+          <div id="pd-save-row" class="pd-save-row"></div>
+          <div id="pd-variants" class="pd-variants" aria-label="RAM and storage options"></div>
+          <div id="pd-actions" class="pd-actions"></div>
+        </div>
+      </section>
+
+      <!-- Info Cards: 2 per row on PC, 1 per row on mobile -->
+      <section class="pd-info-grid">
+        <article class="info-card" id="emi-card">
+          <h2>💳 EMI Calculator</h2>
+          <div id="emi-card-body"></div>
+        </article>
+
+        <article class="info-card">
+          <h2>🎉 Offers &amp; Bank EMI</h2>
+          <div id="pd-offers-body" style="font-size:0.92rem;"></div>
+        </article>
+
+        <article class="info-card">
+          <h2>🛡️ Warranty &amp; Service</h2>
+          <ul class="about-bullets">
+            <li>1 Year official brand manufacturer warranty on handset.</li>
+            <li>6 Months warranty on in-box accessories (where applicable).</li>
+            <li>Free data transfer and basic setup at SK Mobiles counter.</li>
+            <li>Easy assistance for authorised service centre claims.</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h2>🏬 Pick Up in Store</h2>
+          <div id="pd-store-body"></div>
+        </article>
+
+        <article class="info-card">
+          <h2>📋 Specifications</h2>
+          <table class="specs-table" id="pd-specs-table"></table>
+        </article>
+
+        <article class="info-card">
+          <h2>✨ About This Item</h2>
+          <ul class="about-bullets" id="pd-bullets"></ul>
+        </article>
+      </section>
+
+      <!-- Full-width Reviews -->
+      <section class="info-card" style="margin-bottom:24px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;">
+          <h2 style="margin:0;border:none;padding:0;">Customer Reviews</h2>
+          <span class="demo-note">Sample reviews for demo</span>
+        </div>
+        <div id="pd-reviews-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;"></div>
+      </section>
+
+      <!-- Similar Phones Row (4 cards) -->
+      <section>
+        <h2 class="section-heading" style="font-size:1.35rem;margin-bottom:14px;">Similar Phones</h2>
+        <div id="pd-similar-grid" class="similar-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Mobile Sticky Bottom Action Bar -->
+  <div id="mobile-sticky-bar" class="mobile-sticky-bar"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/offers.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>
